@@ -1,4 +1,7 @@
 <script>
+	// Bilete: Ivar Aasen, 1895 (Wikimedia Commons, offentleg eigedom)
+	// og tittelsida til «Prøver af Landsmaalet i Norge», 1853 (Wikimedia Commons, offentleg eigedom).
+
 	const rawQuestions = [
 		{
 			text: 'Kva er nynorsk?',
@@ -98,9 +101,13 @@
 	let chosenAnswer = $state(null);
 
 	const currentQuestion = $derived(questions[currentQuestionIndex]);
+	const percentage = $derived(
+		questions.length === 0 ? 0 : Math.round((score / questions.length) * 100)
+	);
+	const progressPercent = $derived(
+		questions.length === 0 ? 0 : ((currentQuestionIndex + 1) / questions.length) * 100
+	);
 	const resultMessage = $derived.by(() => {
-		const percentage = Math.round((score / questions.length) * 100);
-
 		if (percentage >= 80) return 'Det er bekymringsverdig kor god du er på nynorsk.';
 		if (percentage >= 50)
 			return 'Bra jobba! No står det berre att å spørja seg sjølv kvifor ein veit så mykje om nynorsk.';
@@ -146,35 +153,26 @@
 		screen = 'results';
 	}
 
+	function goHome() {
+		screen = 'start';
+	}
+
 	function optionClasses(index) {
-		const base = 'flex items-center rounded-xl border-2 text-sm md:text-base';
+		const base = 'rounded-md border transition-colors duration-150';
 
 		if (!answered) {
-			return `${base} border-neutral-300 bg-neutral-200 hover:border-neutral-400 hover:bg-neutral-300`;
+			return `${base} border-ink/15 bg-white/40 hover:border-ink/45 hover:bg-white/80`;
 		}
 
 		if (index === currentQuestion.correct) {
-			return `${base} border-emerald-600 bg-emerald-600/10`;
+			return `${base} border-green bg-green/5`;
 		}
 
 		if (index === chosenAnswer) {
-			return `${base} border-orange-600 bg-orange-600/10`;
+			return `${base} border-red bg-red/5`;
 		}
 
-		return `${base} border-neutral-300 bg-neutral-200 opacity-70`;
-	}
-
-	function explanationClasses() {
-		const base =
-			'flex min-h-24 w-full max-w-150 items-center justify-center self-center rounded-md border-l-4 p-4 text-center text-lg wrap-break-word text-balance';
-
-		if (!answered) {
-			return `${base} invisible`;
-		}
-
-		return chosenAnswer === currentQuestion.correct
-			? `${base} border-emerald-600 bg-emerald-600/10`
-			: `${base} border-orange-600 bg-orange-600/10`;
+		return `${base} border-ink/10 opacity-50`;
 	}
 </script>
 
@@ -183,102 +181,168 @@
 	<link rel="icon" href="https://fav.farm/🇳🇴" />
 </svelte:head>
 
-<div
-	class="flex min-h-dvh justify-center bg-white p-2 font-sans text-neutral-900 md:p-5"
-	aria-live="polite"
->
-	<div class="flex w-full max-w-200 flex-col">
-		{#if screen === 'start'}
-			<section
-				class="flex flex-1 flex-col items-center justify-between px-3 py-8 text-center md:px-5 md:py-12"
+<div class="flex min-h-dvh justify-center bg-desk p-3 sm:p-6" aria-live="polite">
+	<main
+		class="flex w-full max-w-3xl flex-col border border-ink/15 bg-paper px-5 py-5 shadow-[5px_5px_0_rgba(38,35,29,0.06)] sm:px-10 sm:py-7"
+	>
+		<header class="flex items-center border-b border-ink/15 pb-3">
+			<button
+				type="button"
+				class="flex cursor-pointer items-center gap-2 rounded-sm font-serif text-lg font-semibold tracking-tight transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red"
+				onclick={goHome}
+				title="Tilbake til start"
 			>
-				<div class="flex flex-1 flex-col items-center justify-center gap-12 md:gap-16">
-					<header class="flex flex-col items-center gap-5 md:gap-7">
-						<h1 class="font-mono text-[2.5rem] font-bold text-amber-600 md:text-[4rem]">
-							Nynorsk er enkelt
+				<img src="https://fav.farm/🇳🇴" alt="" class="h-5 w-5 shrink-0" aria-hidden="true" />
+				nynorsk.wtf
+			</button>
+		</header>
+
+		{#if screen === 'start'}
+			<section class="flex flex-1 flex-col py-10 md:py-12">
+				<div class="my-auto grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_190px] md:gap-14">
+					<figure class="order-1 mx-auto w-32 md:order-2 md:w-44">
+						<img
+							src="/images/ivar-aasen.jpg"
+							width="500"
+							height="554"
+							alt="Portrett av Ivar Aasen"
+							class="w-full border border-ink/20 bg-white p-1.5"
+						/>
+						<figcaption
+							class="mt-2.5 text-center font-serif text-xs leading-snug text-ink/55 italic"
+						>
+							Ivar Aasen (1813–1896)
+						</figcaption>
+					</figure>
+
+					<div
+						class="order-2 flex flex-col items-center text-center md:order-1 md:items-start md:text-left"
+					>
+						<h1
+							class="max-w-xl font-serif text-[clamp(2.5rem,8vw,4.25rem)] leading-[1.05] font-semibold tracking-tight text-balance"
+						>
+							Nynorsk er <em class="text-red">enkelt</em>
 						</h1>
-						<p class="text-lg text-neutral-600 italic md:text-2xl">
+						<p class="mt-5 max-w-lg font-serif text-lg text-balance text-ink/65 italic md:text-xl">
 							Nynorsk er eit skriftspråk med standardiserte reglar og einsarta grammatikk.
 						</p>
-					</header>
-					<button
-						class="w-full max-w-50 rounded-xl bg-amber-600 px-7.5 py-4 text-base font-bold text-neutral-900 hover:bg-amber-700 md:max-w-62.5 md:text-lg"
-						onclick={startQuiz}
-					>
-						Byrje quizen
-					</button>
+						<button
+							class="mt-8 cursor-pointer rounded-md bg-red px-7 py-3.5 text-base font-semibold text-paper transition-colors hover:bg-red-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red md:text-lg"
+							onclick={startQuiz}
+						>
+							Byrje quizen
+						</button>
+					</div>
 				</div>
-
-				<footer
-					class="mt-auto flex flex-col items-center justify-center gap-2 pt-4 pb-3 text-sm text-neutral-600"
-				>
-					<p>manifestert med blod, sveitte og tårer av albert</p>
-				</footer>
 			</section>
 		{:else if screen === 'quiz' && currentQuestion}
-			<section class="flex flex-1 flex-col gap-3.75 p-3 md:p-5">
-				<div
-					class="flex h-10 w-full items-center justify-center text-sm text-neutral-600 md:text-base"
-				>
-					Spørsmål {currentQuestionIndex + 1} av {questions.length}
-				</div>
+			<section class="flex flex-1 flex-col py-8 md:py-10">
+				<div class="mx-auto w-full max-w-2xl">
+					<div class="flex items-baseline justify-between text-sm text-ink/60 md:text-base">
+						<span>Spørsmål {currentQuestionIndex + 1} av {questions.length}</span>
+					</div>
+					<div class="mt-2 h-1.5 w-full overflow-hidden bg-ink/10">
+						<div
+							class="h-full bg-red transition-[width] duration-300 ease-out"
+							style="width: {progressPercent}%"
+						></div>
+					</div>
 
-				<div
-					class="flex min-h-16 w-full max-w-150 items-center justify-center self-center rounded-xl border-2 border-neutral-300 bg-neutral-100 p-4 text-center font-mono text-base text-balance wrap-break-word text-neutral-900 shadow-inner md:p-5 md:text-xl"
-				>
-					<div>{currentQuestion.text}</div>
-				</div>
+					<h2 class="mt-9 font-serif text-2xl leading-snug font-medium text-balance md:text-3xl">
+						{currentQuestion.text}
+					</h2>
 
-				<div class={explanationClasses()}>
+					<ul class="mt-8 flex flex-col gap-2.5">
+						{#each currentQuestion.options as option, index}
+							<li class={optionClasses(index)}>
+								<button
+									class="flex w-full cursor-pointer items-center gap-3 rounded-md px-4 py-3.5 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-red md:py-4"
+									disabled={answered}
+									onclick={() => selectOption(index)}
+								>
+									<span class="w-5 shrink-0 font-serif text-base text-ink/45 md:text-lg"
+										>{index + 1}.</span
+									>
+									<span class="min-w-0 flex-1 text-base font-medium wrap-break-word md:text-lg">
+										{option}
+									</span>
+									{#if answered && index === currentQuestion.correct}
+										<span class="shrink-0 font-serif text-green" aria-hidden="true">✓</span>
+									{:else if answered && index === chosenAnswer}
+										<span class="shrink-0 font-serif text-red" aria-hidden="true">✕</span>
+									{/if}
+								</button>
+							</li>
+						{/each}
+					</ul>
+
 					{#if answered}
-						<p>{@html currentQuestion.explanation}</p>
+						<div
+							class={`mt-5 border-l-2 py-1 pl-4 font-serif text-base text-ink/75 italic md:text-lg ${chosenAnswer === currentQuestion.correct ? 'border-green' : 'border-red'}`}
+						>
+							<p>{@html currentQuestion.explanation}</p>
+						</div>
 					{/if}
+
+					<div class="mt-6 flex justify-end">
+						<button
+							class="w-full cursor-pointer rounded-md bg-ink px-6 py-3 text-base font-semibold text-paper transition-colors hover:bg-ink/80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red sm:w-auto"
+							class:invisible={!answered}
+							onclick={nextQuestion}
+						>
+							{currentQuestionIndex === questions.length - 1 ? 'Sjå resultatet' : 'Neste spørsmål'}
+						</button>
+					</div>
 				</div>
-
-				<ul class="mt-auto flex w-full max-w-150 flex-col gap-3 self-center md:gap-3.75">
-					{#each currentQuestion.options as option, index}
-						<li class={optionClasses(index)}>
-							<button
-								class="flex w-full items-center gap-3.75 rounded-[inherit] bg-transparent px-3.75 py-3 text-left font-mono text-neutral-900 md:px-5 md:py-3.75"
-								onclick={() => selectOption(index)}
-							>
-								<span
-									class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-neutral-300 font-sans text-sm font-bold md:h-8 md:w-8 md:text-base"
-								>
-									{index + 1}
-								</span>
-								<span class="min-w-0 flex-1 font-bold wrap-break-word text-neutral-900"
-									>{option}</span
-								>
-							</button>
-						</li>
-					{/each}
-				</ul>
-
-				<button
-					class="w-full max-w-50 self-center rounded-xl bg-amber-600 px-7.5 py-3.75 text-base font-bold text-neutral-900 hover:bg-amber-700 md:max-w-62.5 md:text-lg"
-					class:invisible={!answered}
-					onclick={nextQuestion}
-				>
-					Neste spørsmål
-				</button>
 			</section>
 		{:else if screen === 'results'}
-			<section class="flex flex-1 flex-col px-3 py-8 text-center md:px-5 md:py-12">
-				<div class="flex flex-1 flex-col items-center justify-center gap-7">
-					<h2 class="text-[2rem] text-amber-600 md:text-5xl">Du overlevde!</h2>
-					<div class="text-5xl font-bold text-amber-600 md:text-[5rem]">
-						{score} / {questions.length}
-					</div>
-					<p class="max-w-lg text-lg text-balance text-neutral-700">{resultMessage}</p>
-				</div>
+			<section class="flex flex-1 flex-col py-10 md:py-12">
+				<div class="my-auto grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_160px] md:gap-14">
+					<figure class="order-1 mx-auto w-28 md:order-2 md:w-36">
+						<img
+							src="/images/prover-af-landsmaalet.jpg"
+							width="413"
+							height="700"
+							alt="Tittelsida til Prøver af Landsmaalet i Norge av Ivar Aasen, 1853"
+							class="w-full border border-ink/20 bg-white p-1"
+						/>
+						<figcaption
+							class="mt-2.5 text-center font-serif text-xs leading-snug text-ink/55 italic"
+						>
+							Pensumet du aldri opna.<br />
+							<span class="text-ink/40">Prøver af Landsmaalet i Norge, 1853</span>
+						</figcaption>
+					</figure>
 
-				<footer
-					class="flex flex-col items-center justify-center gap-2 pb-3 text-sm text-neutral-600"
-				>
-					<p>manifestert med blod, sveitte og tårer av albert</p>
-				</footer>
+					<div
+						class="order-2 flex flex-col items-center text-center md:order-1 md:items-start md:text-left"
+					>
+						<p class="text-sm text-ink/50">Resultat</p>
+						<h2 class="mt-2 font-serif text-4xl font-semibold tracking-tight md:text-5xl">
+							Du overlevde!
+						</h2>
+						<p class="mt-6 font-serif text-6xl leading-none font-semibold md:text-7xl">
+							{score}<span class="text-ink/35"> / {questions.length}</span>
+						</p>
+						<p class="mt-3 text-sm text-ink/50">{percentage} % rett</p>
+						<p class="mt-5 max-w-md font-serif text-lg text-balance text-ink/70 italic md:text-xl">
+							{resultMessage}
+						</p>
+						<button
+							class="mt-8 cursor-pointer rounded-md border border-ink/25 px-6 py-3 text-base font-semibold transition-colors hover:border-ink hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red"
+							onclick={startQuiz}
+						>
+							Ta quizen på nytt
+						</button>
+					</div>
+				</div>
 			</section>
 		{/if}
-	</div>
+
+		<footer
+			class="mt-auto border-t border-ink/10 pt-4 text-center font-serif text-xs text-ink/45 italic"
+		>
+			Manifestert med blod, sveitte og tårer av Albert
+		</footer>
+	</main>
 </div>

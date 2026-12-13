@@ -2,12 +2,37 @@
 
 @theme {
 	--font-sans: Avenir, Montserrat, Corbel, 'URW Gothic', source-sans-pro, sans-serif;
-	--font-mono:
-		ui-monospace, 'Cascadia Mono', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+	--font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+
+	--color-desk: #eae3d3;
+	--color-paper: #fbf7ec;
+	--color-ink: #26231d;
+	--color-red: #a9342a;
+	--color-red-deep: #8b2a21;
+	--color-green: #31684b;
+}
+
+html,
+body {
+	background-color: var(--color-desk);
 }
 
 body {
 	line-height: 1.6;
+	color: var(--color-ink);
+	-webkit-font-smoothing: antialiased;
+}
+
+::selection {
+	background: color-mix(in srgb, var(--color-red) 20%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+	}
 }
 
 * {
