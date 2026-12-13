@@ -1,6 +1,5 @@
 <script>
-	// Bilete: Ivar Aasen, 1895 (Wikimedia Commons, offentleg eigedom)
-	// og tittelsida til «Prøver af Landsmaalet i Norge», 1853 (Wikimedia Commons, offentleg eigedom).
+	// Bilete: Ivar Aasen, 1895 (Wikimedia Commons, offentleg eigedom).
 
 	const rawQuestions = [
 		{
@@ -297,44 +296,27 @@
 			</section>
 		{:else if screen === 'results'}
 			<section class="flex flex-1 flex-col py-10 md:py-12">
-				<div class="my-auto grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_160px] md:gap-14">
-					<figure class="order-1 mx-auto w-28 md:order-2 md:w-36">
-						<img
-							src="/images/prover-af-landsmaalet.jpg"
-							width="413"
-							height="700"
-							alt="Tittelsida til Prøver af Landsmaalet i Norge av Ivar Aasen, 1853"
-							class="w-full border border-ink/20 bg-white p-1"
-						/>
-						<figcaption
-							class="mt-2.5 text-center font-serif text-xs leading-snug text-ink/55 italic"
-						>
-							Pensumet du aldri opna.<br />
-							<span class="text-ink/40">Prøver af Landsmaalet i Norge, 1853</span>
-						</figcaption>
-					</figure>
-
-					<div
-						class="order-2 flex flex-col items-center text-center md:order-1 md:items-start md:text-left"
+				<div
+					class="my-auto flex w-full max-w-xl flex-col items-center text-center md:items-start md:text-left"
+				>
+					<h2 class="font-serif text-4xl font-semibold tracking-tight md:text-5xl">
+						Du overlevde!
+					</h2>
+					<p
+						class="mt-6 font-serif text-6xl leading-none font-semibold lining-nums tabular-nums md:text-7xl"
 					>
-						<p class="text-sm text-ink/50">Resultat</p>
-						<h2 class="mt-2 font-serif text-4xl font-semibold tracking-tight md:text-5xl">
-							Du overlevde!
-						</h2>
-						<p class="mt-6 font-serif text-6xl leading-none font-semibold md:text-7xl">
-							{score}<span class="text-ink/35"> / {questions.length}</span>
-						</p>
-						<p class="mt-3 text-sm text-ink/50">{percentage} % rett</p>
-						<p class="mt-5 max-w-md font-serif text-lg text-balance text-ink/70 italic md:text-xl">
-							{resultMessage}
-						</p>
-						<button
-							class="mt-8 cursor-pointer rounded-md border border-ink/25 px-6 py-3 text-base font-semibold transition-colors hover:border-ink hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red"
-							onclick={startQuiz}
-						>
-							Ta quizen på nytt
-						</button>
-					</div>
+						{score}<span class="text-ink/35">/{questions.length}</span>
+					</p>
+					<p class="mt-4 text-sm text-ink/50">{percentage} % rett</p>
+					<p class="mt-5 max-w-md font-serif text-lg text-balance text-ink/70 italic md:text-xl">
+						{resultMessage}
+					</p>
+					<button
+						class="mt-8 cursor-pointer rounded-md border border-ink/25 px-6 py-3 text-base font-semibold transition-colors hover:border-ink hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red"
+						onclick={startQuiz}
+					>
+						Ta quizen på nytt
+					</button>
 				</div>
 			</section>
 		{/if}
