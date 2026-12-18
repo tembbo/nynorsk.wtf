@@ -59,6 +59,156 @@
 			correct: 0,
 			explanation:
 				'Jøss, hokjønnsord som sluttar på -ing skal visst ha hankjønnsending i fleirtal. Nydeleg.'
+		},
+		{
+			text: 'Kva er eit unntak i nynorsk?',
+			options: [
+				'Eit ord som følgjer regelen.',
+				'Eit ord som ikkje følgjer regelen, men som alle likevel godtek',
+				'Eit ord med to valfrie former.',
+				'Eit ord som er forbode å bruke.'
+			],
+			correct: 1,
+			explanation: 'Og nynorsk har mange av dei...'
+		},
+		{
+			text: 'Korleis bøyer ein "dotter" i fleirtal på nynorsk?',
+			options: ['dottrar', 'dotrar', 'døtrer', 'døttrar'],
+			correct: 2,
+			explanation: 'Velkomen til nynorsk.'
+		},
+		{
+			text: 'Nynorsk har sjølvsagt eit heilt eige ord for vindu. Kva er det?',
+			options: ['vindu', 'rute', 'vindauge', 'glasrute'],
+			correct: 2,
+			explanation:
+				'Vind + auge. Fordi kvifor ikkje? Forresten er det valfritt om det skal slutte på -a eller -e (vindauge/vindauga).'
+		},
+		{
+			text: 'Kva for eitt av desse orda er hokjønn på nynorsk, men hankjønn på bokmål?',
+			options: ['liste', 'stol', 'bil', 'bror'],
+			correct: 0,
+			explanation: 'Ei liste. Her er det vel eigentleg bokmål der det er valfritt, men uansett!'
+		},
+		{
+			text: 'Kva for eitt av desse orda er hokjønn på nynorsk?',
+			options: ['problem', 'hjelp', 'svar', 'spørsmål'],
+			correct: 1,
+			explanation: 'Ei hjelp - hjelpa. Problem, svar og spørsmål er inkjekjønn.'
+		},
+		{
+			text: 'Kor mange unntak er det eigentleg i nynorsk?',
+			options: ['Nokre få', 'Eitt eller to', 'Ingen', 'Ja'],
+			correct: 3,
+			explanation: 'Om alt er eit unntak, er ingenting eit unntak 😁'
+		},
+		{
+			text: 'Du finn eit ord i ordboka med to valfrie former. Kva gjer du?',
+			options: [
+				'Vel den eine og held deg til den',
+				'Brukar begge i same setning for å vere sikker',
+				'Spør Språkrådet kva dei har røykt',
+				'Går tilbake til bokmål og gløymer heile greia'
+			],
+			correct: 1,
+			explanation: 'Klart du skal bruke begge. Det er dette som er valfridom.'
+		},
+		{
+			text: 'Kva for eitt av desse verba skal eigentleg ende på e, og ikkje a, ifølgje lista til Språkrådet?',
+			options: ['apa', 'aka', 'ana', 'ada'],
+			correct: 3,
+			explanation:
+				'Ada. Ikkje spør kvifor. Språkrådet har ei liste, og på den lista står det ikkje «ada».'
+		},
+		{
+			text: 'Kva er objektsforma av "han" på nynorsk?',
+			options: ['honom', 'ham', 'han', 'hen'],
+			correct: 2,
+			explanation:
+				'Han er han, uansett om han er subjekt eller objekt. Nynorsk sparer inn der han kan.'
+		},
+		{
+			text: 'Kva er fleirtal av "liten" på nynorsk?',
+			options: ['litene', 'små', 'litne', 'liten'],
+			correct: 1,
+			explanation: 'Små. Sjølvsagt. Kvifor skulle fleirtal av "liten" ha noko med "liten" å gjere?'
+		},
+		{
+			text: 'Kva er fleirtal av "gås" på nynorsk?',
+			options: ['gåser', 'gåsar', 'gjæser', 'gjess'],
+			correct: 2,
+			explanation: 'Kva skal ein seie...'
+		},
+		{
+			text: 'Kva er fleirtal av "ku" på nynorsk?',
+			options: ['kuer', 'kyr', 'kuar', 'kur'],
+			correct: 1,
+			explanation: 'Kyr. Ikkje kuer, ikkje kuar. Berre kyr. Nynorsk er eit vakkert språk.'
+		},
+		{
+			text: 'Kva for eitt av desse orda har same form i eintal og fleirtal på nynorsk?',
+			options: ['barn', 'bil', 'bok', 'gutt'],
+			correct: 0,
+			explanation:
+				'Eit barn, fleire barn. Enkelt for ein gong skuld, men berre fordi regelen er heilt fråverande.'
+		},
+		{
+			text: 'Kva gjer nynorsk når eit ord har tre valfrie former?',
+			options: [
+				'Godkjenner alle tre og ferdig med det',
+				'Vel éi form og forkastar dei andre',
+				'Legg til ei fjerde',
+				'Slår saman formene'
+			],
+			correct: 2,
+			explanation: 'Den tykte eg faktisk var litt gøy (det seier ganske mykje om humoren min).'
+		},
+		{
+			text: 'Kva er komparativ av god på nynorsk?',
+			options: ['godare', 'betre', 'godslig', 'meir god'],
+			correct: 1,
+			explanation: 'Betre. Har ingenting med god å gjere. Valfritt? Nei. Berre betre.'
+		},
+		{
+			text: 'Kva er den einaste regelen i nynorsk som ikkje har eit unntak?',
+			options: [
+				'At hokjønnsord får -a i bunden form eintal',
+				'At unntaket definerer regelen',
+				'At Ivar Aasen alltid har rett',
+				'Det finst ingen slik regel'
+			],
+			correct: 3,
+			explanation: 'Nettopp. Til og med regelen om at alle reglar har eit unntak har eit unntak.'
+		},
+		{
+			text: 'Kva er forskjellen på eit unntak og ein feil i nynorsk?',
+			options: [
+				'Ingen',
+				'Unntaket står i ordboka',
+				'Feilen blir retta',
+				'Ein feil er berre eit udokumentert unntak.'
+			],
+			correct: 3,
+			explanation: 'Det tykte eg var ganske filosofisk.'
+		},
+		{
+			text: 'Kva er fleirtal av "bror" på nynorsk?',
+			options: ['brorar - brorane', 'brør - brørne', 'brødrer - brødrene', 'brødrar - brødrane'],
+			correct: 1,
+			explanation: 'Ingen kommentar'
+		},
+		{
+			text: 'Kva gjer nynorsk med eit ord som berre har éi form?',
+			options: ['Godtek det som det er', 'Finn opp ei til', 'Gjer det forbode', 'Spør Språkrådet'],
+			correct: 1,
+			explanation: 'Kvifor nøye seg med éi når ein kan ha to?'
+		},
+		{
+			text: 'Kven fann opp nynorsk?',
+			options: ['Ivar Aasen', 'Språkrådet', 'Kine', 'Den norske staten'],
+			correct: 0,
+			explanation:
+				'Ivar Aasen samla dialektar og bygde eit skriftspråk av dei. Resten er historie..................og unntak.'
 		}
 	];
 
@@ -182,7 +332,7 @@
 
 <div class="flex min-h-dvh justify-center bg-desk p-3 sm:p-6" aria-live="polite">
 	<main
-		class="flex w-full max-w-3xl flex-col border border-ink/15 bg-paper px-5 py-5 shadow-[5px_5px_0_rgba(38,35,29,0.06)] sm:px-10 sm:py-7"
+		class="flex w-full max-w-3xl flex-col border border-ink/15 bg-paper px-5 pt-5 shadow-[5px_5px_0_rgba(38,35,29,0.06)] sm:px-10 sm:pt-7"
 	>
 		<header class="flex items-center border-b border-ink/15 pb-3">
 			<button
@@ -322,7 +472,7 @@
 		{/if}
 
 		<footer
-			class="mt-auto border-t border-ink/10 pt-4 text-center font-serif text-xs text-ink/45 italic"
+			class="mt-auto flex items-center justify-center border-t border-ink/10 pt-5 pb-6 text-center font-serif text-sm text-ink/45 italic sm:pt-7 sm:pb-8"
 		>
 			Manifestert med blod, sveitte og tårer av Albert
 		</footer>
