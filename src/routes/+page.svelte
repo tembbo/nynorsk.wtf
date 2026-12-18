@@ -121,13 +121,6 @@
 				'Ada. Ikkje spør kvifor. Språkrådet har ei liste, og på den lista står det ikkje «ada».'
 		},
 		{
-			text: 'Kva er objektsforma av "han" på nynorsk?',
-			options: ['honom', 'ham', 'han', 'hen'],
-			correct: 2,
-			explanation:
-				'Han er han, uansett om han er subjekt eller objekt. Nynorsk sparer inn der han kan.'
-		},
-		{
 			text: 'Kva er fleirtal av "liten" på nynorsk?',
 			options: ['litene', 'små', 'litne', 'liten'],
 			correct: 1,
