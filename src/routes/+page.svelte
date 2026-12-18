@@ -11,7 +11,7 @@
 				'En norskgjort version af dansk'
 			],
 			correct: 2,
-			explanation: 'Ingen lureri her, me tek det gradvis.'
+			explanation: 'Ikkje noko lureri her, me tek det gradvis'
 		},
 		{
 			text: 'Kva kallar ein det når eit ord kan skrivast på fleire rette måtar på nynorsk?',
@@ -41,7 +41,7 @@
 			text: 'Eg veit at du er lei av meg no, Kine, men kva er kløyvd infinitiv?',
 			options: [
 				'Spør du meg (Albert), har eg framleis inga aning.',
-				'Spør ...set inn namn her',
+				'Spør ... set inn namn her',
 				'Det ligg i ordet: oppdelt infinitt verbalform',
 				'Når eit verb kan ha to ulike bøyingsformer i fortid.'
 			],
@@ -82,7 +82,7 @@
 			options: ['vindu', 'rute', 'vindauge', 'glasrute'],
 			correct: 2,
 			explanation:
-				'Vind + auge. Fordi kvifor ikkje? Forresten er det valfritt om det skal slutte på -a eller -e (vindauge/vindauga).'
+				'Vind + auge. Kvifor ikkje? Forresten er det valfritt om det skal slutte på -a eller -e (vindauge/vindauga).'
 		},
 		{
 			text: 'Kva for eitt av desse orda er hokjønn på nynorsk, men hankjønn på bokmål?',
@@ -150,7 +150,7 @@
 			options: ['barn', 'bil', 'bok', 'gutt'],
 			correct: 0,
 			explanation:
-				'Eit barn, fleire barn. Enkelt for ein gong skuld, men berre fordi regelen er heilt fråverande.'
+				'Eit barn, fleire barn. Enkelt for ein gongs skuld, men berre fordi regelen er heilt fråverande.'
 		},
 		{
 			text: 'Kva gjer nynorsk når eit ord har tre valfrie former?',
@@ -161,7 +161,7 @@
 				'Slår saman formene'
 			],
 			correct: 2,
-			explanation: 'Den tykte eg faktisk var litt gøy (det seier ganske mykje om humoren min).'
+			explanation: 'Det tykte eg faktisk var litt gøy (det seier ganske mykje om humoren min).'
 		},
 		{
 			text: 'Kva er komparativ av god på nynorsk?',
